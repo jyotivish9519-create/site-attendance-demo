@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="hi-Latn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hajri aur Hisaab (Demo)</title><meta name="theme-color" content="#f6f7f9"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg">
+<style>
+:root{--ink:#111c2d;--mut:#5d6877;--line:#e3e7ec;--bg:#f6f7f9;--deep:#111c2d;--teal:#2b7f7c;--tile:#e8eff2;--amb:#ffb84d;--g:#0b8a55;--r:#c93a3a;--o:#d96c00;--b:#1c78c9}
+*{box-sizing:border-box;margin:0}body{font:16px/1.4 Roboto,system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--bg)}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;min-height:44px}
+:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+#app{max-width:480px;margin:0 auto;min-height:100vh;padding-bottom:92px}
+header{padding:18px 16px 4px;display:flex;justify-content:space-between;align-items:center;gap:8px}h1{font-size:22px;display:flex;gap:10px;align-items:center}h1 svg{width:26px;height:26px}
+.net{font-size:13px;color:var(--mut)}main{padding:12px 16px}
+.row{background:#fff;border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 1px 4px #111c2d24}
+.day{display:flex;align-items:center;justify-content:space-between}.day button{width:44px;font-size:24px;background:var(--bg);border-radius:12px}.day button:disabled{opacity:.35}
+.big{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums}
+.stat{display:flex;gap:4px;height:10px;margin:14px 0 12px}.stat i{border-radius:5px;min-width:0}.stat .P{background:var(--teal)}.stat .H{background:var(--amb)}.stat .A{background:var(--r)}.stat .N{background:var(--line)}
+.key{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:14px;color:var(--mut)}.key b{display:block;color:var(--ink);font-size:18px}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.dot.P{background:var(--teal)}.dot.H{background:var(--amb)}.dot.A{background:var(--r)}
+.hd{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.nm{font-weight:650;text-align:left;min-height:28px;padding:0;overflow-wrap:anywhere}.nm:hover{text-decoration:underline}
+.mut{color:var(--mut);font-size:14px}.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:12px;background:var(--tile);border-radius:12px;padding:4px}
+.seg button{border-radius:9px;font-weight:600;font-size:15px}.seg .P[aria-pressed=true]{background:var(--teal);color:#fff}.seg .H[aria-pressed=true]{background:var(--amb)}.seg .A[aria-pressed=true]{background:var(--r);color:#fff}
+.num{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap;text-align:right}.due{color:var(--r)}.ok{color:var(--g)}
+dl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}dt{font-size:13px;color:var(--mut)}dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+.btn{border-radius:12px;padding:0 16px;font-weight:600;border:1px solid var(--line);display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:var(--ink);min-height:48px;background:#fff}
+.btn.f{background:var(--deep);color:#fff;border-color:var(--deep)}.btn.w{width:100%;margin-top:14px}.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.bar{height:10px;background:var(--line);border-radius:5px;margin-top:12px;overflow:hidden}.bar i{display:block;height:100%;background:var(--teal)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:14px}.tile{background:#fff;border-radius:18px;padding:20px 12px;box-shadow:0 1px 4px #111c2d24;text-align:center;font-weight:600}
+.tile span{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;margin:0 auto 10px}.tile svg{width:28px;height:28px}.tile small{display:block;font-weight:400;color:var(--mut);font-size:14px;margin-top:2px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;box-shadow:0 -1px 5px #111c2d1f}nav div{max-width:480px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+nav button{min-height:64px;font-size:12px;color:var(--mut);padding:0}nav svg{display:block;width:24px;height:24px;margin:0 auto 3px}nav [aria-current=page]{color:var(--teal);font-weight:700}
+dialog{border:0;border-radius:20px;padding:20px;width:min(440px,calc(100vw - 24px));margin:auto;color:var(--ink)}dialog::backdrop{background:#111c2d99}
+label{display:block;margin-top:12px;font-size:14px;font-weight:600}input{width:100%;min-height:48px;border:1px solid #b9c1cb;border-radius:10px;padding:0 12px;margin-top:4px;background:#fafbfc}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:12px;text-align:center;font-size:15px}.cal span{padding:9px 0;border-radius:8px}.cal .d{background:var(--tile)}.cal .P{background:var(--teal);color:#fff}.cal .H{background:var(--amb)}.cal .A{background:var(--r);color:#fff}.cal .wk{color:var(--mut);font-size:12px;padding:4px 0}
+#msg{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw}#msg.on{opacity:1}
+h2{font-size:17px;margin-bottom:6px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><div id="app"></div><dialog id="dlg"></dialog><div id="msg" role="status"></div>
+<script>
+const K='site-demo-v3',$=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const add=(s,n)=>{const d=new Date(s+'T12:00');d.setDate(d.getDate()+n);return iso(d)},today=()=>iso(new Date());
+const rs=n=>'₹'+Math.round(n).toLocaleString('en-IN'),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const fd=(s,o={day:'numeric',month:'short',weekday:'short'})=>new Date(s+'T12:00').toLocaleDateString('en-IN',o);
+function seed(){const w=[['Ramesh Kumar','Mistri',900],['Suresh Yadav','Labour',600],['Imran Khan','Electrician',850],['Mohan Lal','Labour',600],['Geeta Devi','Helper',500]].map((x,i)=>({id:'w'+i,name:x[0],work:x[1],wage:x[2]}));
+const att={};for(let n=20;n>0;n--){const d=add(today(),-n);if(new Date(d+'T12:00').getDay()===0)continue;att[d]={};w.forEach((x,i)=>{const k=(n*3+i*5)%11,s=k===0?'A':k===4?'H':'P';att[d][x.id]={s,t:s==='A'?'':'0'+(8+(k%2))+':'+String(5+k*4).padStart(2,'0')}})}
+return{workers:w,att,adv:[{w:'w0',amt:3000,d:add(today(),-9)},{w:'w1',amt:2000,d:add(today(),-6)},{w:'w3',amt:1500,d:add(today(),-3)}],
+clients:[{id:'c0',name:'Sharma ji',site:'Ghar ka kaam, Vijay Nagar',total:250000,end:add(today(),12),paid:[{amt:100000,d:add(today(),-18)},{amt:50000,d:add(today(),-4)}]},{id:'c1',name:'Patel Traders',site:'Dukaan ki wiring',total:80000,end:add(today(),4),paid:[{amt:60000,d:add(today(),-10)}]}]}}
+const valid=x=>x&&Array.isArray(x.workers)&&Array.isArray(x.adv)&&Array.isArray(x.clients)&&x.clients.every(c=>Array.isArray(c.paid))&&x.att&&typeof x.att==='object';
+let db;try{db=JSON.parse(localStorage.getItem(K))}catch{}if(!valid(db))db=seed();
+let tab='home',day=today(),tm;
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(db))}catch{say('Phone mein save nahi hua')}};
+const say=t=>{const m=$('#msg');m.textContent=t;m.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>m.classList.remove('on'),2200)};
+const calc=w=>{let p=0,h=0,a=0;for(const d in db.att){const s=db.att[d][w.id]?.s;if(s==='P')p++;else if(s==='H')h++;else if(s==='A')a++}const days=p+h/2,earn=days*w.wage,adv=db.adv.filter(x=>x.w===w.id).reduce((t,x)=>t+x.amt,0);return{p,h,a,days,earn,adv,bal:earn-adv}};
+const cnt=day=>{const r={P:0,H:0,A:0};db.workers.forEach(w=>{const s=db.att[day]?.[w.id]?.s;if(s)r[s]++});return r};
+const paid=c=>c.paid.reduce((t,x)=>t+x.amt,0);
+const I={home:'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',att:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M9 15l2 2 4-4"/>',wage:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 15h2"/>',cli:'<circle cx="12" cy="8" r="4"/><path d="M4 20c1-4 4-6 8-6s7 2 8 6"/>',rep:'<path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7"/>'};
+const ic=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k]}</svg>`;
+const T={home:'Home',att:'Hajri',wage:'Mazdoori',cli:'Malik',rep:'Report'};
+const pct=(p,h,a)=>p+h+a?Math.round((p+h/2)/(p+h+a)*100):0;
+const strip=(p,h,a,n=0)=>`<div class="stat">${[['P',p],['H',h],['A',a],['N',n]].filter(x=>x[1]).map(x=>`<i class="${x[0]}" style="flex:${x[1]}"></i>`).join('')}</div><div class="key"><div><span class="dot P"></span>Haazir<b>${p}</b></div><div><span class="dot H"></span>Aadha din<b>${h}</b></div><div><span class="dot A"></span>Nahi aaye<b>${a}</b></div></div>`;
+const owed=()=>db.workers.reduce((s,w)=>s+Math.max(0,calc(w).bal),0),recv=()=>db.clients.reduce((s,c)=>s+Math.max(0,c.total-paid(c)),0);
+const V={
+home(){const c=cnt(today()),n=db.workers.length-c.P-c.H-c.A;return`<div class="row"><div class="hd"><h2>Aaj ki hajri</h2><span class="mut">${fd(today())}</span></div><div class="big">${db.workers.length} mein se ${c.P+c.H} aaye</div>${strip(c.P,c.H,c.A,n)}</div>
+<div class="tiles">${[['att',n?n+' ki hajri baaki':'Sabki hajri lag gayi','#0b8a55','#e3f6ec'],['wage',rs(owed())+' dena hai','#1c78c9','#e4f0fb'],['cli',rs(recv())+' lena hai','#d96c00','#fdeedd'],['rep','WhatsApp aur backup','#2b7f7c','#e1f0ef']].map(x=>`<button class="tile" data-a="tab" data-t="${x[0]}"><span style="color:${x[2]};background:${x[3]}">${ic(x[0])}</span>${T[x[0]]}<small>${x[1]}</small></button>`).join('')}</div>`},
+att(){const c=cnt(day);return`<div class="row"><div class="day"><button data-a="day" data-n="-1" aria-label="Pichla din">‹</button><b>${day===today()?'Aaj, ':''}${fd(day)}</b><button data-a="day" data-n="1" aria-label="Agla din" ${day>=today()?'disabled':''}>›</button></div>${strip(c.P,c.H,c.A,db.workers.length-c.P-c.H-c.A)}</div>`+
+db.workers.map(w=>{const x=db.att[day]?.[w.id];return`<div class="row"><div class="hd"><div><button class="nm" data-a="cal" data-id="${esc(w.id)}">${esc(w.name)}</button><div class="mut">${esc(w.work)}, ${rs(w.wage)}/din</div></div><div class="mut">${x?.t?'Aaye '+esc(x.t):x?'':'Hajri baaki'}</div></div>
+<div class="seg">${[['P','Haazir'],['H','Aadha din'],['A','Nahi aaye']].map(b=>`<button class="${b[0]}" data-a="mark" data-id="${esc(w.id)}" data-s="${b[0]}" aria-pressed="${x?.s===b[0]}">${b[1]}</button>`).join('')}</div></div>`}).join('')+`<button class="btn f w" data-a="newW">Naya labour jodein</button>`},
+wage(){return`<div class="row"><h2>Labour ko dena baaki</h2><div class="big">${rs(owed())}</div></div>`+
+db.workers.map(w=>{const c=calc(w);return`<div class="row"><div class="hd"><button class="nm" data-a="cal" data-id="${esc(w.id)}">${esc(w.name)}</button><div class="num ${c.bal<0?'due':'ok'}">${rs(Math.abs(c.bal))}<div class="mut">${c.bal<0?'zyada diya':'dena hai'}</div></div></div>
+<dl><div><dt>Din</dt><dd>${c.days}</dd></div><div><dt>Kamai</dt><dd>${rs(c.earn)}</dd></div><div><dt>Diya</dt><dd>${rs(c.adv)}</dd></div></dl><button class="btn w" data-a="adv" data-id="${esc(w.id)}">Paisa diya, likhein</button></div>`}).join('')},
+cli(){return`<div class="row"><h2>Malik se lena baaki</h2><div class="big">${rs(recv())}</div></div>`+
+db.clients.map(c=>{const p=paid(c),n=Math.round((new Date(c.end+'T12:00')-new Date(today()+'T12:00'))/864e5),u=' din';return`<div class="row"><div class="hd"><div><b>${esc(c.name)}</b><div class="mut">${esc(c.site)}</div></div><div class="mut ${n<=5?'due':''}" style="text-align:right">${n<0?Math.abs(n)+u+' late':n===0?'Aaj aakhri din':n+u+' baaki'}</div></div>
+<div class="bar"><i style="width:${Math.min(100,p/c.total*100||0)}%"></i></div><dl><div><dt>Kul</dt><dd>${rs(c.total)}</dd></div><div><dt>Mila</dt><dd>${rs(p)}</dd></div><div><dt>Baaki</dt><dd>${rs(c.total-p)}</dd></div></dl><button class="btn w" data-a="pay" data-id="${esc(c.id)}">Paisa mila, likhein</button></div>`}).join('')+`<button class="btn f w" data-a="newC">Naya malik jodein</button>`},
+rep(){return`<div class="row"><h2>Aaj ki report</h2><p class="mut">Aaj ki hajri WhatsApp par bhejein.</p><a class="btn f w" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(rep())}">WhatsApp par bhejein</a></div>
+<div class="row"><h2>Backup</h2><p class="mut">Poora data file mein save karein, ya purana backup wapas layein.</p><div class="acts"><button class="btn" data-a="json">JSON file</button><button class="btn" data-a="csv">CSV (Excel)</button></div><button class="btn w" data-a="imp">Backup wapas layein</button><input type="file" id="file" accept=".json,application/json" hidden></div>
+<div class="row"><h2>Yeh ek demo hai</h2><p class="mut">Naam aur paisa sample hain. Data sirf isi phone mein save hota hai. Login aur cloud sync asli app mein judenge.</p><button class="btn w" data-a="reset">Sample data dobara layein</button></div>`}};
+function rep(){const d=today(),g=s=>db.workers.filter(w=>db.att[d]?.[w.id]?.s===s).map(w=>w.name).join(', ')||'-';return`Hajri ${fd(d)}\nHaazir: ${g('P')}\nAadha din: ${g('H')}\nNahi aaye: ${g('A')}`}
+function draw(){$('#app').innerHTML=`<header><h1>${ic(tab)}${T[tab]}</h1><span class="net">${navigator.onLine?'Phone mein save':'Offline, phone mein save'}</span></header><main>${V[tab]()}</main><nav><div>${Object.keys(T).map(t=>`<button data-a="tab" data-t="${t}" ${tab===t?'aria-current="page"':''}>${ic(t)}${T[t]}</button>`).join('')}</div></nav>`}
+const D=$('#dlg');
+function form(title,fields,ok){D.innerHTML=`<form><h2>${esc(title)}</h2>${fields.map(f=>`<label>${f.l}<input name="${f.n}" type="${f.t||'text'}" required ${f.t==='number'?'min="1" step="1" inputmode="numeric"':'maxlength="60"'}></label>`).join('')}<div class="acts" style="margin-top:18px"><button type="button" class="btn" data-a="close">Rehne dein</button><button class="btn f">Save karein</button></div></form>`;
+D.querySelector('form').onsubmit=e=>{e.preventDefault();ok(Object.fromEntries(new FormData(e.target)));save();D.close();draw();say('Save ho gaya')};D.showModal()}
+function cal(id,m){const w=db.workers.find(x=>x.id===id),[y,mo]=m.split('-').map(Number),n=new Date(y,mo,0).getDate(),off=(new Date(y,mo-1,1).getDay()+6)%7,mv=k=>iso(new Date(y,mo-1+k,1)).slice(0,7);let p=0,h=0,a=0,cells='';
+for(let i=1;i<=n;i++){const s=db.att[m+'-'+String(i).padStart(2,'0')]?.[id]?.s||'';if(s==='P')p++;if(s==='H')h++;if(s==='A')a++;cells+=`<span class="d ${esc(s)}">${i}</span>`}
+D.innerHTML=`<h2>${esc(w.name)}</h2><div class="day" style="margin:0"><button data-a="cal" data-id="${esc(id)}" data-m="${mv(-1)}" aria-label="Pichla mahina">‹</button><b>${fd(m+'-01',{month:'long',year:'numeric'})}</b><button data-a="cal" data-id="${esc(id)}" data-m="${mv(1)}" aria-label="Agla mahina" ${m>=today().slice(0,7)?'disabled':''}>›</button></div>
+<div class="cal">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(x=>`<span class="wk">${x}</span>`).join('')}${'<span></span>'.repeat(off)}${cells}</div><div class="big" style="margin-top:14px">${pct(p,h,a)}% <span class="mut" style="font-weight:400">hajri</span></div>${strip(p,h,a)}<button class="btn w" data-a="close">Band karein</button>`;if(!D.open)D.showModal()}
+function dl(name,txt,type){const u=URL.createObjectURL(new Blob([txt],{type})),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1e3)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const{a,id,s,t,n,m}=b.dataset;
+({tab(){tab=t;draw();scrollTo(0,0)},day(){day=add(day,+n);draw()},
+mark(){const x=(db.att[day]??={});if(x[id]?.s===s)delete x[id];else x[id]={s,t:s==='A'||day!==today()?'':x[id]?.t||new Date().toTimeString().slice(0,5)};save();const y=scrollY;draw();scrollTo(0,y);document.querySelector(`[data-a=mark][data-id="${CSS.escape(id)}"][data-s=${s}]`)?.focus({preventScroll:true})},
+cal(){cal(id,m||day.slice(0,7))},close(){D.close()},
+newW(){form('Naya labour',[{l:'Naam',n:'name'},{l:'Kaam (mistri, helper...)',n:'work'},{l:'Ek din ki mazdoori (₹)',n:'wage',t:'number'}],f=>db.workers.push({id:uid(),name:f.name,work:f.work,wage:+f.wage}))},
+adv(){form(db.workers.find(w=>w.id===id).name+' ko paisa diya',[{l:'Kitna diya (₹)',n:'amt',t:'number'}],f=>db.adv.push({w:id,amt:+f.amt,d:today()}))},
+newC(){form('Naya malik',[{l:'Naam',n:'name'},{l:'Site ya kaam',n:'site'},{l:'Kul paisa (₹)',n:'total',t:'number'},{l:'Kaam kab tak pura karna hai',n:'end',t:'date'}],f=>db.clients.push({id:uid(),name:f.name,site:f.site,total:+f.total,end:f.end,paid:[]}))},
+pay(){form(db.clients.find(c=>c.id===id).name+' se paisa mila',[{l:'Kitna mila (₹)',n:'amt',t:'number'}],f=>db.clients.find(c=>c.id===id).paid.push({amt:+f.amt,d:today()}))},
+json(){dl('attendance-backup-'+today()+'.json',JSON.stringify(db),'application/json')},
+csv(){const q=v=>{v=String(v);if(/^[=+\-@]/.test(v)&&isNaN(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'};dl('wages-'+today()+'.csv','\ufeff'+[['Naam','Kaam','Ek din ki mazdoori','Din','Kamai','Diya','Baaki'],...db.workers.map(w=>{const c=calc(w);return[w.name,w.work,w.wage,c.days,c.earn,c.adv,c.bal]})].map(r=>r.map(q).join(',')).join('\r\n'),'text/csv')},
+imp(){$('#file').click()},reset(){db=seed();save();day=today();draw();say('Sample data aa gaya')}})[a]?.()});
+document.addEventListener('change',async e=>{if(e.target.id!=='file'||!e.target.files[0])return;try{const x=JSON.parse(await e.target.files[0].text());if(!valid(x))throw 0;db=x;save();draw();say('Backup wapas aa gaya')}catch{say('Yeh file sahi backup nahi hai')}});
+addEventListener('online',draw);addEventListener('offline',draw);
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+save();draw();
+</script></body></html>
